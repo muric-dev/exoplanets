@@ -3,5 +3,30 @@
     "planetsTitle": "Exoplanets",
     "@planetsTitle": {
         "description": "Title of the planets screen"
+    },
+    "planetDistance": "{lightYears} light years",
+    "@planetDistance": {
+        "description": "Distance from Earth to a planet",
+        "placeholders": {
+            "lightYears": {
+                "type": "double",
+                "format": "decimalPatternDigits",
+                "optionalParameters": {
+                    "decimalDigits": 1
+                }
+            }
+        }
+    },
+    "planetDistanceUnknown": "Unknown",
+    "@planetDistanceUnknown": {
+        "description": "Shown instead of the distance when NASA doesn't have it"
+    },
+    "planetsError": "We couldn't download the planets. Check your connection and try again.",
+    "@planetsError": {
+        "description": "Shown when the first download fails"
+    },
+    "planetsRetry": "Retry",
+    "@planetsRetry": {
+        "description": "Button that downloads the planets again"
     }
 }
