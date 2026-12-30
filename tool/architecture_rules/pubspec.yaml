@@ -1,0 +1,10 @@
+name: architecture_rules
+description: The layer rules of this app, run by vaixell.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  vaixell: 0.1.0-dev.4
+

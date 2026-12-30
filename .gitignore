@@ -40,3 +40,9 @@ doc/api/
 # FVM Version Cache
 .fvm/
 .fvmrc
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# Research and planning notes stay local
+/docs/

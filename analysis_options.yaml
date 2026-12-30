@@ -7,6 +7,17 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    - tool/**
 linter:
   rules:
     public_member_api_docs: false
+
+vaixell:
+  plugins:
+    architecture_rules:
+      path: tool/architecture_rules
+  exclude:
+    - lib/bootstrap.dart
+  rules:
+    layer-imports: error
+    top-level-variable: off
