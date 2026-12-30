@@ -11,9 +11,11 @@ Flutter app listing the exoplanets closest to Earth, from NASA.
 
 ## Getting Started 🚀
 
-To run the app use the following command:
+To run the app use the following commands. The second one writes the `.g.dart` files, which aren't in git:
 
 ```sh
+$ flutter pub get
+$ dart run build_runner build
 $ flutter run
 ```
 
