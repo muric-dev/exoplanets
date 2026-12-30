@@ -41,6 +41,18 @@ One-time setup for gate 3: `dart pub global activate vaixell_cli 0.1.0-dev.4`, t
   never hides data the user already has.
 - Providers are top-level finals in `providers/`. State that changes lives in a `Notifier` or
   `AsyncNotifier`. Raw service errors (such as `ORA-` text) go to logs, never to the user.
+- The widget that shows a state watches it, as low in the tree as it can. In `build`, `ref.read` only
+  goes inside a callback, as `ref.read(provider.notifier).action()` (vaixell checks it).
+- Fixed numbers, durations and addresses go in the feature's `constants.dart`, with a name and a
+  comment. There is no global constants file.
+- Every public class and provider has a `///` comment that says what the name can't: why it exists,
+  a limit or a surprise. vaixell rejects missing comments and those that only repeat the name.
+- `*.g.dart` isn't in git: `dart run build_runner build` writes it, after a clone or a change to a
+  Drift table or a JSON class.
+- A ternary goes above, in a variable named `effective…` (`effectiveDistance`), not inside a call, a
+  list or a string (vaixell checks it). After a `=>` it may stay: don't restructure code to move it.
+- Guard clauses first: discard the short cases with an early `return`, and leave the main case last,
+  without nesting it in an `if` or an `else`.
 - No interfaces, wrappers or shared code for cases that don't exist yet.
 
 ## UI
@@ -55,12 +67,13 @@ One-time setup for gate 3: `dart pub global activate vaixell_cli 0.1.0-dev.4`, t
 - Test the main layers of each feature: the repository (in-memory Drift, fake network), the
   notifier (repository overridden) and the screen. Cover the main path and the failure a user would
   notice. Don't test getters, `copyWith`, generated code or theme values, and don't chase coverage.
+- Each test follows one path, without `if`s, and its description says what the user achieves.
 - Interactions go through robots: one per screen, in `test/robots/<screen>_robot.dart`, with
   methods named after what the user does or sees (`openPlanet`, `expectOfflineNotice`). Tests don't
   use finders directly.
 - A robot takes a `PatrolTester`, so widget tests and Patrol flows share it.
 - Add or change a Patrol flow only when the slice changes a user journey. Patrol flows live in
-  `patrol_test/` and never run through `flutter test`.
+  `patrol_test/` (vaixell checks it) and never run through `flutter test`.
 
 ## Evidence
 

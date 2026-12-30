@@ -17,5 +17,9 @@ vaixell:
   exclude:
     - lib/bootstrap.dart
   rules:
+    documented-declarations: error
     layer-imports: error
+    nested-ternary: error
+    patrol-location: error
+    read-in-build: error
     top-level-variable: off
