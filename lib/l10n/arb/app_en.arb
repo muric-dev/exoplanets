@@ -1,7 +1,7 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "planetsTitle": "Exoplanets",
+    "@planetsTitle": {
+        "description": "Title of the planets screen"
     }
 }

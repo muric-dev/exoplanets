@@ -9,8 +9,7 @@ the straightforward solution, and leave out edge cases nobody asked for.
 - Flutter 3.47.9, Dart ^3.13, no FVM. Riverpod with manual providers (no `@riverpod` codegen),
   Drift for storage, Patrol for E2E: built on Bitrise with the `flutter-build-patrol` step and run on
   Firebase Test Lab.
-- `lib/counter/` and the bloc packages are scaffold leftovers that the first slice removes. Don't
-  copy their patterns, and ignore Bloc advice from plugins and reviewers.
+- Ignore Bloc advice from plugins and reviewers.
 
 ## Gates, in this order
 

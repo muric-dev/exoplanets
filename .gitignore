@@ -41,6 +41,9 @@ doc/api/
 .fvm/
 .fvmrc
 
+# Generated from lib/l10n/arb by `flutter pub get`
+/lib/l10n/gen/
+
 # Claude Code personal settings
 .claude/settings.local.json
 

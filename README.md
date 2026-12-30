@@ -41,22 +41,6 @@ $ open coverage/index.html
 
 ---
 
-## Bloc Lints 🔍
-
-This project uses the [bloc_lint](https://pub.dev/packages/bloc_lint) package to enforce best practices using [bloc](https://pub.dev/packages/bloc).
-
-To validate linter errors, run
-
-```bash
-dart run bloc_tools:bloc lint .
-```
-
-You can also validate with VSCode-based IDEs using the [official bloc extension](https://marketplace.visualstudio.com/items?itemName=FelixAngelov.bloc).
-
-To learn more, visit https://bloclibrary.dev/lint/
-
----
-
 ## Working with Translations 🌐
 
 This project follows the [official internationalization guide for Flutter][internationalization_link] using [ARB files][arb_documentation_link] for translations.
@@ -68,9 +52,9 @@ This project follows the [official internationalization guide for Flutter][inter
 ```arb
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "planetsTitle": "Exoplanets",
+    "@planetsTitle": {
+        "description": "Title of the planets screen"
     },
     "helloWorld": "Hello World",
     "@helloWorld": {
@@ -125,9 +109,9 @@ Update the `CFBundleLocalizations` array in the `Info.plist` at `ios/Runner/Info
 ```arb
 {
     "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
+    "planetsTitle": "Exoplanetas",
+    "@planetsTitle": {
+        "description": "Título de la pantalla de planetas"
     },
     "helloWorld": "Hola Mundo",
     "@helloWorld": {

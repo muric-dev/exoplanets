@@ -1,15 +1,23 @@
-// Ignore for testing purposes
-// ignore_for_file: prefer_const_constructors
+import 'dart:ui';
 
-import 'package:exoplanets/app/app.dart';
-import 'package:exoplanets/counter/counter.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:patrol_finders/patrol_finders.dart';
+
+import '../../robots/planets_robot.dart';
 
 void main() {
-  group('App', () {
-    testWidgets('renders CounterPage', (tester) async {
-      await tester.pumpWidget(App());
-      expect(find.byType(CounterPage), findsOneWidget);
-    });
+  patrolWidgetTest('opens on the planets screen in English', ($) async {
+    final planets = PlanetsRobot($);
+
+    await planets.openApp(locale: const Locale('en'));
+
+    planets.expectTitle('Exoplanets');
+  });
+
+  patrolWidgetTest('opens on the planets screen in Spanish', ($) async {
+    final planets = PlanetsRobot($);
+
+    await planets.openApp(locale: const Locale('es'));
+
+    planets.expectTitle('Exoplanetas');
   });
 }

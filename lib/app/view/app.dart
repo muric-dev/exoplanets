@@ -1,5 +1,5 @@
-import 'package:exoplanets/counter/counter.dart';
 import 'package:exoplanets/l10n/l10n.dart';
+import 'package:exoplanets/planets/views/planets_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 class App extends StatelessWidget {
@@ -14,9 +14,12 @@ class App extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const CounterPage(),
+      home: const PlanetsScreen(),
     );
   }
 }
