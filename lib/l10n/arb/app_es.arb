@@ -36,5 +36,39 @@
     "planetsRetry": "Reintentar",
     "@planetsRetry": {
         "description": "Botón que vuelve a descargar los planetas"
+    },
+    "planetCategoryRocky": "Rocoso",
+    "@planetCategoryRocky": {
+        "description": "Categoría de un planeta de hasta 1 radio terrestre"
+    },
+    "planetCategorySuperEarth": "Supertierra",
+    "@planetCategorySuperEarth": {
+        "description": "Categoría de un planeta de 1 a 1,75 radios terrestres"
+    },
+    "planetCategorySubNeptune": "Subneptuno",
+    "@planetCategorySubNeptune": {
+        "description": "Categoría de un planeta de 1,75 a 3,5 radios terrestres"
+    },
+    "planetCategorySubJovian": "Subjoviano",
+    "@planetCategorySubJovian": {
+        "description": "Categoría de un planeta de 3,5 a 6 radios terrestres"
+    },
+    "planetCategoryJovian": "Joviano",
+    "@planetCategoryJovian": {
+        "description": "Categoría de un planeta de más de 6 radios terrestres"
+    },
+    "planetTemperature": "≈ {celsius} °C",
+    "@planetTemperature": {
+        "description": "Temperatura de un planeta. La NASA la estima sin contar la atmósfera",
+        "placeholders": {
+            "celsius": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "planetPotentiallyHabitable": "Posiblemente habitable",
+    "@planetPotentiallyHabitable": {
+        "description": "Etiqueta de un planeta cuyo tamaño y luz permiten agua líquida"
     }
 }

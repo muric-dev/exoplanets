@@ -11,6 +11,8 @@ abstract final class PlanetsKeys {
 
   /// Each tile of the list has its own.
   static const distance = Key('planet_distance');
+  static const facts = Key('planet_facts');
+  static const habitableLabel = Key('planet_habitable_label');
 }
 
 /// The key of the tile that shows the planet with this name.

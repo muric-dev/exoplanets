@@ -2,6 +2,7 @@ import 'package:exoplanets/l10n/l10n.dart';
 import 'package:exoplanets/planets/constants.dart';
 import 'package:exoplanets/planets/keys.dart';
 import 'package:exoplanets/planets/models/planet.dart';
+import 'package:exoplanets/planets/widgets/planet_labels.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One planet of the list. It leaves out the star, because almost every planet
@@ -22,7 +23,15 @@ class PlanetTile extends StatelessWidget {
       title: Row(
         spacing: PlanetsConstants.columnGap,
         children: [
-          Expanded(child: Text(planet.name, style: texts.titleMedium)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(planet.name, style: texts.titleMedium),
+                PlanetLabels(planet: planet),
+              ],
+            ),
+          ),
           Column(
             key: PlanetsKeys.distance,
             crossAxisAlignment: CrossAxisAlignment.end,

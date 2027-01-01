@@ -41,6 +41,56 @@ void main() {
       expect(secondPage.last.distanceInLightYears, isNull);
     });
 
+    test('stores what it takes to tell whether a planet may be '
+        'habitable', () async {
+      final repository = repositoryWith(const _FakeArchive(_catalogue));
+
+      await repository.downloadOnce();
+      final planets = await repository.fetchPage(offset: 0, limit: 4);
+
+      expect(planets.first.radiusInEarths, 1.02);
+      expect(planets.first.starlightInEarths, 0.641);
+      expect(planets.first.starTemperatureInKelvin, 2900);
+      expect(planets.first.temperatureInKelvin, 218);
+      expect(planets.first.isDisputed, isFalse);
+      expect(planets.last.isDisputed, isTrue);
+      expect(planets.last.radiusInEarths, isNull);
+    });
+
+    test('downloads the planets again after updating from the version '
+        'without labels', () async {
+      await database.close();
+      database = PlanetsDatabase(
+        NativeDatabase.memory(setup: (raw) => raw.execute(_firstVersion)),
+      );
+      final repository = repositoryWith(const _FakeArchive(_catalogue));
+
+      await repository.downloadOnce();
+
+      final planets = await repository.fetchPage(offset: 0, limit: 10);
+      expect(planets, hasLength(4));
+      expect(planets.first.radiusInEarths, 1.02);
+    });
+
+    test('keeps the old planets when updating without a connection, and '
+        'downloads them at the next start', () async {
+      await database.close();
+      database = PlanetsDatabase(
+        NativeDatabase.memory(setup: (raw) => raw.execute(_firstVersion)),
+      );
+      final offline = repositoryWith(const _FakeArchive.offline());
+      final online = repositoryWith(const _FakeArchive(_catalogue));
+
+      await offline.downloadOnce();
+      final oldPlanets = await offline.fetchPage(offset: 0, limit: 10);
+      await online.downloadOnce();
+      final newPlanets = await online.fetchPage(offset: 0, limit: 10);
+
+      expect(oldPlanets.single.name, 'Old b');
+      expect(oldPlanets.single.isPotentiallyHabitable, isFalse);
+      expect(newPlanets, hasLength(4));
+    });
+
     test('keeps the stored planets without using the network again', () async {
       await repositoryWith(const _FakeArchive(_catalogue)).downloadOnce();
       final offline = repositoryWith(const _FakeArchive.offline());
@@ -62,11 +112,22 @@ void main() {
 
 const _catalogue = '''
 [
-{"pl_name": "Mystery b", "hostname": "Mystery", "sy_dist": null},
+{"pl_name": "Mystery b", "hostname": "Mystery", "sy_dist": null, "pl_rade": null, "pl_insol": null, "st_teff": null, "pl_eqt": null, "pl_controv_flag": 1},
 {"pl_name": "Barnard b", "hostname": "Barnard's star", "sy_dist": 1.82655000},
 {"pl_name": "Proxima Cen d", "hostname": "Proxima Cen", "sy_dist": 1.30119000},
-{"pl_name": "Proxima Cen b", "hostname": "Proxima Cen", "sy_dist": 1.30119000}
+{"pl_name": "Proxima Cen b", "hostname": "Proxima Cen", "sy_dist": 1.30119000, "pl_rade": 1.02, "pl_insol": 0.641, "st_teff": 2900, "pl_eqt": 218, "pl_controv_flag": 0}
 ]
+''';
+
+/// The database as the first version of the app left it, with one planet.
+const _firstVersion = '''
+CREATE TABLE planets (
+  name TEXT NOT NULL PRIMARY KEY,
+  host_star TEXT NOT NULL,
+  distance_in_light_years REAL
+);
+INSERT INTO planets VALUES ('Old b', 'Old', 1.0);
+PRAGMA user_version = 1;
 ''';
 
 const _archiveError = '''

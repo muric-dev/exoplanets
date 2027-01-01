@@ -60,6 +60,26 @@ class PlanetsRobot {
     expect(distanceTexts.join(' '), distance);
   }
 
+  void expectFacts(String name, String facts) {
+    final label = $(PlanetTileKey(name)).$(PlanetsKeys.facts);
+    expect(label.text, facts);
+  }
+
+  void expectNoFacts(String name) {
+    final label = $(PlanetTileKey(name)).$(PlanetsKeys.facts);
+    expect(label, findsNothing);
+  }
+
+  void expectHabitable(String name, String text) {
+    final label = $(PlanetTileKey(name)).$(PlanetsKeys.habitableLabel);
+    expect(label.text, text);
+  }
+
+  void expectNotHabitable(String name) {
+    final label = $(PlanetTileKey(name)).$(PlanetsKeys.habitableLabel);
+    expect(label, findsNothing);
+  }
+
   void expectDownloadError(String message) {
     expect($(PlanetsKeys.error).text, message);
     expect($(PlanetsKeys.list), findsNothing);

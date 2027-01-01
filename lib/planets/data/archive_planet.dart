@@ -11,6 +11,11 @@ class ArchivePlanet {
     required this.name,
     required this.hostStar,
     required this.distanceInParsecs,
+    required this.radiusInEarths,
+    required this.starlightInEarths,
+    required this.starTemperatureInKelvin,
+    required this.temperatureInKelvin,
+    required this.disputedFlag,
   });
 
   factory fromJson(Map<String, dynamic> json) => _$ArchivePlanetFromJson(json);
@@ -28,6 +33,24 @@ class ArchivePlanet {
   @JsonKey(name: 'sy_dist')
   final double? distanceInParsecs;
 
+  /// NASA estimates it from the mass when nobody has measured it.
+  @JsonKey(name: 'pl_rade')
+  final double? radiusInEarths;
+
+  @JsonKey(name: 'pl_insol')
+  final double? starlightInEarths;
+
+  @JsonKey(name: 'st_teff')
+  final double? starTemperatureInKelvin;
+
+  /// An estimate that leaves out the atmosphere.
+  @JsonKey(name: 'pl_eqt')
+  final double? temperatureInKelvin;
+
+  /// 1 when some study doubts that the planet exists, and 0 otherwise.
+  @JsonKey(name: 'pl_controv_flag', defaultValue: 0)
+  final int disputedFlag;
+
   PlanetRow toRow() {
     final parsecs = distanceInParsecs;
     final effectiveLightYears = parsecs == null
@@ -38,6 +61,11 @@ class ArchivePlanet {
       name: name,
       hostStar: hostStar,
       distanceInLightYears: effectiveLightYears,
+      radiusInEarths: radiusInEarths,
+      starlightInEarths: starlightInEarths,
+      starTemperatureInKelvin: starTemperatureInKelvin,
+      temperatureInKelvin: temperatureInKelvin,
+      isDisputed: disputedFlag == 1,
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:isolate';
 
 import 'package:dio/dio.dart';
@@ -22,13 +23,28 @@ class PlanetsRepository {
   final PlanetsDatabase _database;
   final Dio _dio;
 
-  /// Downloads the whole catalogue, unless it is already stored.
+  /// Downloads the whole catalogue, unless it is already stored. Planets
+  /// without any radius come from the first version of the app: they are
+  /// replaced, or kept when the download fails.
   Future<void> downloadOnce() async {
-    final stored = await fetchPage(offset: 0, limit: 1);
-    if (stored.isNotEmpty) return;
+    final planets = _database.planets;
+    final withRadius = await planets
+        .count(where: (planet) => planet.radiusInEarths.isNotNull())
+        .getSingle();
+    if (withRadius > 0) return;
 
-    final rows = await _download();
-    await _database.batch((batch) => batch.insertAll(_database.planets, rows));
+    try {
+      final rows = await _download();
+      await _database.batch(
+        (batch) => batch
+          ..deleteAll(planets)
+          ..insertAll(planets, rows),
+      );
+    } on Object catch (error, stackTrace) {
+      final stored = await planets.count().getSingle();
+      if (stored == 0) rethrow;
+      log('Updating planets failed', error: error, stackTrace: stackTrace);
+    }
   }
 
   /// Reads stored planets, nearest first and those without a distance last.
@@ -53,6 +69,11 @@ class PlanetsRepository {
           name: row.name,
           hostStar: row.hostStar,
           distanceInLightYears: row.distanceInLightYears,
+          radiusInEarths: row.radiusInEarths,
+          starlightInEarths: row.starlightInEarths,
+          starTemperatureInKelvin: row.starTemperatureInKelvin,
+          temperatureInKelvin: row.temperatureInKelvin,
+          isDisputed: row.isDisputed,
         ),
     ];
   }

@@ -37,4 +37,47 @@ abstract final class PlanetsConstants {
 
   /// The space between the columns of a row.
   static const columnGap = 12.0;
+
+  /// NASA gives temperatures in kelvin, and the app shows degrees Celsius.
+  static const zeroCelsiusInKelvin = 273.15;
+
+  /// The largest radius of each category, in Earth radii, from
+  /// Kopparapu et al. 2018 (https://arxiv.org/abs/1802.09602).
+  static const maxRockyRadius = 1.0;
+  static const maxSuperEarthRadius = 1.75;
+  static const maxSubNeptuneRadius = 3.5;
+  static const maxSubJovianRadius = 6.0;
+
+  /// The radii, in Earth radii, of a planet that is probably rocky and can
+  /// hold water: above the minimum and up to the maximum. They are those of the
+  /// conservative sample of the Habitable Worlds Catalog
+  /// (https://phl.upr.edu/hwc).
+  static const minHabitableRadius = 0.5;
+  static const maxHabitableRadius = 1.6;
+
+  /// The most and the least starlight, where Earth gets 1, that allow liquid
+  /// water: the "recent Venus" and "early Mars" limits of Kopparapu et al. 2014
+  /// (https://arxiv.org/abs/1404.5292, table 1). Each is a polynomial of the
+  /// star's temperature minus [sunTemperature], from the constant term up.
+  static const maxStarlightCoefficients = [
+    1.776,
+    2.136e-4,
+    2.533e-8,
+    -1.332e-11,
+    -3.097e-15,
+  ];
+  static const minStarlightCoefficients = [
+    0.32,
+    5.547e-5,
+    1.526e-9,
+    -2.874e-12,
+    -5.011e-16,
+  ];
+
+  /// The Sun's temperature in kelvin, as those polynomials use it.
+  static const sunTemperature = 5780.0;
+
+  /// The star temperatures, in kelvin, that those polynomials cover.
+  static const minStarTemperature = 2600.0;
+  static const maxStarTemperature = 7200.0;
 }

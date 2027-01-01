@@ -1,5 +1,4 @@
 import 'package:exoplanets/planets/constants.dart';
-import 'package:exoplanets/planets/models/planet.dart';
 import 'package:exoplanets/planets/providers/planets_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,11 +10,7 @@ void main() {
     const pageSize = PlanetsConstants.pageSize;
     final planets = [
       for (var i = 0; i < pageSize + 5; i++)
-        Planet(
-          name: 'Planet $i',
-          hostStar: 'Star $i',
-          distanceInLightYears: i.toDouble(),
-        ),
+        planetWithoutData('Planet $i', distanceInLightYears: i.toDouble()),
     ];
 
     ProviderContainer containerWith(FakePlanetsRepository repository) {

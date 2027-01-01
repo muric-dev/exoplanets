@@ -36,5 +36,39 @@
     "planetsRetry": "Retry",
     "@planetsRetry": {
         "description": "Button that downloads the planets again"
+    },
+    "planetCategoryRocky": "Rocky",
+    "@planetCategoryRocky": {
+        "description": "Category of a planet of up to 1 Earth radius"
+    },
+    "planetCategorySuperEarth": "Super-Earth",
+    "@planetCategorySuperEarth": {
+        "description": "Category of a planet of 1 to 1.75 Earth radii"
+    },
+    "planetCategorySubNeptune": "Sub-Neptune",
+    "@planetCategorySubNeptune": {
+        "description": "Category of a planet of 1.75 to 3.5 Earth radii"
+    },
+    "planetCategorySubJovian": "Sub-Jovian",
+    "@planetCategorySubJovian": {
+        "description": "Category of a planet of 3.5 to 6 Earth radii"
+    },
+    "planetCategoryJovian": "Jovian",
+    "@planetCategoryJovian": {
+        "description": "Category of a planet of more than 6 Earth radii"
+    },
+    "planetTemperature": "≈ {celsius} °C",
+    "@planetTemperature": {
+        "description": "Temperature of a planet. NASA estimates it without the atmosphere",
+        "placeholders": {
+            "celsius": {
+                "type": "int",
+                "format": "decimalPattern"
+            }
+        }
+    },
+    "planetPotentiallyHabitable": "Potentially habitable",
+    "@planetPotentiallyHabitable": {
+        "description": "Label of a planet whose size and starlight allow liquid water"
     }
 }
