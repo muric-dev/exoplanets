@@ -4,7 +4,11 @@
     "@planetsTitle": {
         "description": "Title of the planets screen"
     },
-    "planetDistance": "{lightYears} light years",
+    "planetsSubtitle": "The closest ones, from NASA",
+    "@planetsSubtitle": {
+        "description": "Below the title, says how the list is ordered and where the data come from"
+    },
+    "planetDistance": "{lightYears}",
     "@planetDistance": {
         "description": "Distance from Earth to a planet",
         "placeholders": {
@@ -16,6 +20,10 @@
                 }
             }
         }
+    },
+    "planetDistanceUnit": "light years",
+    "@planetDistanceUnit": {
+        "description": "Below the number of planetDistance"
     },
     "planetDistanceUnknown": "Unknown",
     "@planetDistanceUnknown": {

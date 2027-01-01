@@ -36,15 +36,23 @@ void main() {
         ],
       ),
     );
-    planets.expectPlanet(
-      'Proxima Cen b',
-      hostStar: 'Proxima Cen',
-      distance: '4.2 light years',
-    );
+    planets.expectPlanet('Proxima Cen b', distance: '4.2 light years');
 
     await planets.scrollToPlanet('Mystery b');
 
-    planets.expectPlanet('Mystery b', hostStar: 'Mystery', distance: 'Unknown');
+    planets.expectPlanet('Mystery b', distance: 'Unknown');
+  });
+
+  patrolWidgetTest('tells how the planets are ordered and where the data come '
+      'from', ($) async {
+    final planets = PlanetsRobot($);
+
+    await planets.openApp(
+      locale: const Locale('es'),
+      repository: FakePlanetsRepository(planets: const [proxima]),
+    );
+
+    planets.expectSubtitle('Los más cercanos, según la NASA');
   });
 
   patrolWidgetTest('explains a failed download and shows the planets after '
@@ -66,10 +74,6 @@ void main() {
 
     planets
       ..expectNoDownloadError()
-      ..expectPlanet(
-        'Proxima Cen b',
-        hostStar: 'Proxima Cen',
-        distance: '4,2 años luz',
-      );
+      ..expectPlanet('Proxima Cen b', distance: '4,2 años luz');
   });
 }

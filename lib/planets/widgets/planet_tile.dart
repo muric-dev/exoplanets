@@ -1,8 +1,11 @@
 import 'package:exoplanets/l10n/l10n.dart';
+import 'package:exoplanets/planets/constants.dart';
+import 'package:exoplanets/planets/keys.dart';
 import 'package:exoplanets/planets/models/planet.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One planet of the list: its name, star and distance.
+/// One planet of the list. It leaves out the star, because almost every planet
+/// has its star's name in its own.
 class PlanetTile extends StatelessWidget {
   const new({required this.planet, super.key});
 
@@ -11,15 +14,29 @@ class PlanetTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final texts = Theme.of(context).textTheme;
     final distance = planet.distanceInLightYears;
-    final effectiveDistance = distance == null
-        ? l10n.planetDistanceUnknown
-        : l10n.planetDistance(distance);
 
     return ListTile(
-      title: Text(planet.name),
-      subtitle: Text(planet.hostStar),
-      trailing: Text(effectiveDistance),
+      minTileHeight: PlanetsConstants.tileHeight,
+      title: Row(
+        spacing: PlanetsConstants.columnGap,
+        children: [
+          Expanded(child: Text(planet.name, style: texts.titleMedium)),
+          Column(
+            key: PlanetsKeys.distance,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              if (distance == null)
+                Text(l10n.planetDistanceUnknown, style: texts.bodySmall)
+              else ...[
+                Text(l10n.planetDistance(distance), style: texts.bodyLarge),
+                Text(l10n.planetDistanceUnit, style: texts.bodySmall),
+              ],
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

@@ -4,7 +4,11 @@
     "@planetsTitle": {
         "description": "Título de la pantalla de planetas"
     },
-    "planetDistance": "{lightYears} años luz",
+    "planetsSubtitle": "Los más cercanos, según la NASA",
+    "@planetsSubtitle": {
+        "description": "Debajo del título, dice cómo se ordena la lista y de dónde salen los datos"
+    },
+    "planetDistance": "{lightYears}",
     "@planetDistance": {
         "description": "Distancia de la Tierra a un planeta",
         "placeholders": {
@@ -16,6 +20,10 @@
                 }
             }
         }
+    },
+    "planetDistanceUnit": "años luz",
+    "@planetDistanceUnit": {
+        "description": "Debajo del número de planetDistance"
     },
     "planetDistanceUnknown": "Desconocida",
     "@planetDistanceUnknown": {
