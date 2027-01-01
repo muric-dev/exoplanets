@@ -50,5 +50,6 @@ doc/api/
 # Claude Code personal settings
 .claude/settings.local.json
 
-# Research and planning notes stay local
-/docs/
+# Research and planning notes stay local. Only the domain docs are shared
+/docs/*
+!/docs/domain/
